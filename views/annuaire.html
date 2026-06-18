@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire médical - DREPAAID</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/annuaire.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <header class="page-header page-header-annuaire" style="background-image: url('../assets/images/hero-annuaire.jpg'); background-size: cover; background-position: center;">
+        <div class="container">
+            <h1 class="reveal">Annuaire médical</h1>
+            <p class="reveal delay-1">Contacts utiles dans toutes les régions de Madagascar</p>
+        </div>
+    </header>
+
+    <section class="annuaire-section">
+        <div class="container">
+            <div class="search-bar reveal">
+                <input type="text" id="searchInput" placeholder="Rechercher par région, établissement ou spécialité...">
+                <button onclick="searchContacts()"><i class="fas fa-search"></i> Rechercher</button>
+            </div>
+
+            <div class="region-filters reveal delay-1">
+                <button class="filter-btn active" onclick="filterByRegion('all')">Toutes</button>
+                <button class="filter-btn" onclick="filterByRegion('Analamanga')">Analamanga</button>
+                <button class="filter-btn" onclick="filterByRegion('Atsinanana')">Atsinanana</button>
+                <button class="filter-btn" onclick="filterByRegion('Vakinankaratra')">Vakinankaratra</button>
+                <button class="filter-btn" onclick="filterByRegion('Haute Matsiatra')">Haute Matsiatra</button>
+                <button class="filter-btn" onclick="filterByRegion('Boeny')">Boeny</button>
+                <button class="filter-btn" onclick="filterByRegion('Diana')">Diana</button>
+            </div>
+
+            <div id="contactsList" class="contacts-grid">
+                <!-- Les contacts seront chargés via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DREPAAID</h4>
+                    <p>Association d'aide contre la drépanocytose à Madagascar</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="annuaire.html">Annuaire</a></li>
+                        <li><a href="conseils.html">Conseils</a></li>
+                        <li><a href="agenda.html">Agenda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +261 34 00 000 00</p>
+                    <p><i class="fas fa-envelope"></i> contact@drepaaid.mg</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Antananarivo, Madagascar</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DREPAAID - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading indicator -->
+    <div class="page-loading-indicator" id="pageLoadingIndicator">
+        <span>Chargement</span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/annuaire.js"></script>
+</body>
+</html>

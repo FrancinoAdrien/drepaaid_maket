@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nous rejoindre - DREPAAID</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/rejoindre.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <header class="page-header page-header-rejoindre" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../assets/images/hero-home.jpg'); background-size: cover; background-position: center;">
+        <div class="container">
+            <h1 class="reveal">Nous rejoindre</h1>
+            <p class="reveal delay-1">Rejoignez notre communauté et bénéficiez d'un accompagnement personnalisé pour la drépanocytose.</p>
+        </div>
+    </header>
+
+    <section class="rejoindre-section">
+        <div class="container">
+            <div class="form-wrapper reveal delay-2">
+                <h2>Formulaire d'inscription</h2>
+                <p class="subtitle">Veuillez remplir les informations ci-dessous pour rejoindre DREPAAID.</p>
+                
+                <form action="#" method="POST" id="rejoindreForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom *</label>
+                            <input type="text" id="nom" name="nom" required placeholder="Votre nom">
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom *</label>
+                            <input type="text" id="prenom" name="prenom" required placeholder="Votre prénom">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Adresse e-mail *</label>
+                            <input type="email" id="email" name="email" required placeholder="Votre e-mail">
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Numéro de téléphone</label>
+                            <input type="tel" id="telephone" name="telephone" placeholder="Votre numéro">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date_naissance">Date de naissance *</label>
+                        <input type="date" id="date_naissance" name="date_naissance" required>
+                    </div>
+
+                    <h3 style="margin-top: 30px; margin-bottom: 15px; font-size: 1.2rem; color: #1a1a2e; border-bottom: 2px solid #e74c3c; padding-bottom: 5px; display: inline-block;">Informations médicales</h3>
+
+                    <div class="form-group">
+                        <label for="statut_drepa">Êtes-vous concerné(e) par la drépanocytose ? *</label>
+                        <select id="statut_drepa" name="statut_drepa" required>
+                            <option value="" disabled selected>Sélectionnez une option</option>
+                            <option value="patient">Oui, je suis patient(e)</option>
+                            <option value="parent">Je suis parent d'un(e) patient(e)</option>
+                            <option value="proche">Je suis un(e) proche/sympathisant(e)</option>
+                            <option value="professionnel">Je suis professionnel(le) de santé</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type_hemoglobine">Quel est votre type d'hémoglobine (ou celui de votre enfant) ?</label>
+                        <select id="type_hemoglobine" name="type_hemoglobine">
+                            <option value="" selected>Je ne sais pas / Non applicable</option>
+                            <option value="SS">SS</option>
+                            <option value="SC">SC</option>
+                            <option value="S_beta">S Bêta-thalassémie</option>
+                            <option value="AS">AS (Porteur sain)</option>
+                            <option value="AA">AA (Non porteur)</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Besoins d'accompagnement (Cochez les cases correspondantes) :</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="besoins[]" value="soutien_psy">
+                                Soutien psychologique
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="besoins[]" value="groupe_parole">
+                                Groupes de parole
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="besoins[]" value="suivi_medical">
+                                Orientation pour le suivi médical
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="besoins[]" value="aide_administrative">
+                                Aide administrative et sociale
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message ou besoins spécifiques</label>
+                        <textarea id="message" name="message" placeholder="Si vous avez des questions ou des besoins particuliers, n'hésitez pas à nous en faire part ici..."></textarea>
+                    </div>
+
+                    <div class="form-submit">
+                        <button type="submit">Envoyer ma demande</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DREPAAID</h4>
+                    <p>Association d'aide contre la drépanocytose à Madagascar</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="annuaire.html">Annuaire</a></li>
+                        <li><a href="conseils.html">Conseils</a></li>
+                        <li><a href="agenda.html">Agenda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +261 34 00 000 00</p>
+                    <p><i class="fas fa-envelope"></i> contact@drepaaid.mg</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Antananarivo, Madagascar</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DREPAAID - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading indicator -->
+    <div class="page-loading-indicator" id="pageLoadingIndicator">
+        <span>Chargement</span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+        document.getElementById('rejoindreForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre inscription ! Nous vous contacterons très prochainement.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

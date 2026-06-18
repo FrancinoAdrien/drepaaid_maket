@@ -1,0 +1,160 @@
+/* ===== AGENDA ===== */
+.hero-agenda {
+    background-image: url('../images/hero-agenda.jpg');
+    background-color: #1a1a2e;
+}
+
+.hero-agenda {
+    background-image: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.page-header-agenda {
+    background-image: url('../images/header-agenda.jpg');
+    background-color: #1a1a2e;
+}
+
+.page-header-agenda {
+    background-image: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+}
+
+.agenda-section {
+    background: #f0f2f5;
+}
+
+.agenda-container {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+}
+
+.add-task-form {
+    background: #f8f9fa;
+    padding: 28px 32px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+}
+
+.add-task-form h3 {
+    font-size: 1.2rem;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+}
+
+.add-task-form .form-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: center;
+}
+
+.add-task-form input,
+.add-task-form select {
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+.add-task-form input:focus,
+.add-task-form select:focus {
+    border-color: #e74c3c;
+}
+
+.add-task-form .btn-primary {
+    padding: 12px 28px;
+    font-size: 0.95rem;
+}
+
+.filter-btn {
+    background-color: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 12px 16px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #1a1a2e;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-btn:hover {
+    background-color: #e74c3c;
+    border-color: #e74c3c;
+    color: #fff;
+}
+
+.tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #e74c3c;
+    transition: all 0.3s;
+}
+
+.task-card:hover {
+    background: #f1f2f3;
+}
+
+.task-card.medicament { border-left-color: #3498db; }
+.task-card.hydratation { border-left-color: #2ecc71; }
+.task-card.rdv { border-left-color: #e74c3c; }
+
+.task-info h4 {
+    font-size: 1rem;
+    color: #1a1a2e;
+}
+
+.task-info p {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.task-actions button {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.task-actions button:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+@media (max-width: 992px) {
+    .add-task-form .form-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .agenda-container {
+        padding: 20px;
+    }
+    
+    .add-task-form {
+        padding: 20px;
+    }
+}

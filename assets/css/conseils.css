@@ -1,0 +1,92 @@
+/* ===== CONSEILS ===== */
+.hero-conseils {
+    background-image: url('../images/hero-conseils.jpg');
+    background-color: #1a1a2e;
+}
+
+.hero-conseils {
+    background-image: linear-gradient(135deg, #0d3b66 0%, #1a1a2e 50%, #2d1b69 100%);
+}
+
+.page-header-conseils {
+    background-image: url('../images/header-conseils.jpg');
+    background-color: #0d3b66;
+}
+
+.page-header-conseils {
+    background-image: linear-gradient(135deg, #0d3b66 0%, #2d1b69 100%);
+}
+
+.conseils-section {
+    background: #f0f2f5;
+}
+
+.conseils-category {
+    margin-bottom: 48px;
+}
+
+.conseils-category h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.6rem;
+    color: #1a1a2e;
+    margin-bottom: 24px;
+}
+
+.conseils-category h2 i {
+    color: #e74c3c;
+}
+
+.conseils-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.conseil-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px 28px;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.conseil-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+}
+
+.conseil-card h3 {
+    font-size: 1.1rem;
+    color: #1a1a2e;
+    margin-bottom: 8px;
+}
+
+.conseil-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.conseil-tip {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-top: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #856404;
+}
+
+.conseil-tip i {
+    font-size: 1.2rem;
+    margin-top: 2px;
+}
+
+@media (max-width: 480px) {
+    .conseils-grid {
+        grid-template-columns: 1fr;
+    }
+}

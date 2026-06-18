@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda - DREPAAID</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/agenda.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <header class="page-header page-header-agenda" style="background-image: url(../assets/images/hero-agenda.jpg);">
+        <div class="container">
+            <h1 class="reveal">Agenda personnalisé</h1>
+            <p class="reveal delay-1">Gérez votre santé au quotidien</p>
+        </div>
+    </header>
+
+    <section class="agenda-section">
+        <div class="container">
+            <div class="agenda-container">
+                <div class="add-task-form reveal">
+                    <h3>Ajouter une tâche</h3>
+                    <div class="form-group">
+                        <input type="text" id="taskTitle" placeholder="Titre de la tâche">
+                        <select id="taskType">
+                            <option value="medicament">💊 Prendre médicament</option>
+                            <option value="hydratation">💧 Hydratation</option>
+                            <option value="rdv">🏥 Rendez-vous médical</option>
+                            <option value="repos">😴 Repos</option>
+                            <option value="autre">📝 Autre</option>
+                        </select>
+                        <input type="datetime-local" id="taskTime">
+                        <button onclick="addTask()" class="btn-primary">Ajouter</button>
+                    </div>
+                </div>
+
+                <div class="agenda-filters reveal delay-1">
+                    <button class="filter-btn active" onclick="filterTasks('all')">Toutes</button>
+                    <button class="filter-btn" onclick="filterTasks('medicament')">Médicaments</button>
+                    <button class="filter-btn" onclick="filterTasks('hydratation')">Hydratation</button>
+                    <button class="filter-btn" onclick="filterTasks('rdv')">Rendez-vous</button>
+                </div>
+
+                <div id="tasksList" class="tasks-list">
+                    <!-- Les tâches seront chargées via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DREPAAID</h4>
+                    <p>Association d'aide contre la drépanocytose à Madagascar</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="annuaire.html">Annuaire</a></li>
+                        <li><a href="conseils.html">Conseils</a></li>
+                        <li><a href="agenda.html">Agenda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +261 34 00 000 00</p>
+                    <p><i class="fas fa-envelope"></i> contact@drepaaid.mg</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Antananarivo, Madagascar</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DREPAAID - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Loading indicator -->
+    <div class="page-loading-indicator" id="pageLoadingIndicator">
+        <span>Chargement</span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <script src="../assets/js/main.js"></script>
+    <script src="../assets/js/agenda.js"></script>
+</body>
+</html>
