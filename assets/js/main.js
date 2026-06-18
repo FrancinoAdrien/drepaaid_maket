@@ -11,24 +11,30 @@ class PageTransition {
     }
 
     createTransitionElements() {
-        // Create overlay
-        const overlay = document.createElement('div');
-        overlay.className = 'page-transition';
-        overlay.id = 'pageTransition';
-        document.body.appendChild(overlay);
+        // Append persistent UI to <html> so it survives body innerHTML swaps.
+        const root = document.documentElement;
 
-        // Create loader
-        const loader = document.createElement('div');
-        loader.className = 'page-loader';
-        loader.id = 'pageLoader';
-        loader.innerHTML = '<div class="spinner"></div>';
-        document.body.appendChild(loader);
+        if (!document.getElementById('pageTransition')) {
+            const overlay = document.createElement('div');
+            overlay.className = 'page-transition';
+            overlay.id = 'pageTransition';
+            root.appendChild(overlay);
+        }
 
-        // Create progress bar
-        const progress = document.createElement('div');
-        progress.className = 'page-progress';
-        progress.id = 'pageProgress';
-        document.body.appendChild(progress);
+        if (!document.getElementById('pageLoader')) {
+            const loader = document.createElement('div');
+            loader.className = 'page-loader';
+            loader.id = 'pageLoader';
+            loader.innerHTML = '<div class="spinner"></div>';
+            root.appendChild(loader);
+        }
+
+        if (!document.getElementById('pageProgress')) {
+            const progress = document.createElement('div');
+            progress.className = 'page-progress';
+            progress.id = 'pageProgress';
+            root.appendChild(progress);
+        }
     }
 
     bindNavigationLinks() {
@@ -85,57 +91,70 @@ class PageTransition {
                 return response.text();
             })
             .then(html => {
-                // Extract content between body tags
+                const base = new URL(url, window.location.origin);
+                const toAbs = (attr) => attr ? new URL(attr, base).href : null;
+
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, 'text/html');
-                const newBody = doc.body.innerHTML;
                 const newTitle = doc.title;
 
-                // Update page content
-                document.body.innerHTML = newBody;
+                // Capture currently-loaded resources (as absolute URLs) BEFORE swapping.
+                const currentLinks = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'));
+                const currentLinkSet = new Set(currentLinks.map(l => l.href));
+                const loadedScriptSet = new Set(
+                    Array.from(document.querySelectorAll('script[src]')).map(s => s.src)
+                );
+
+                // Capture the new page's scripts (external + inline) BEFORE stripping
+                // them. Scripts inserted via innerHTML never execute, so we remove them
+                // from the markup and re-inject real, executing copies below.
+                const newScriptSrcs = Array.from(doc.querySelectorAll('script[src]'))
+                    .map(s => toAbs(s.getAttribute('src')))
+                    .filter(Boolean);
+                const inlineScripts = Array.from(doc.body.querySelectorAll('script:not([src])'))
+                    .map(s => s.textContent);
+                doc.querySelectorAll('script').forEach(s => s.remove());
+
+                // Swap content + title, reset scroll.
+                document.body.innerHTML = doc.body.innerHTML;
                 document.title = newTitle;
-                
-                // ALSO WE NEED TO INJECT THE PAGE SPECIFIC CSS AND JS!
-                // Wait, PageTransition with dynamic CSS/JS might be problematic if we just replace body.
-                // We should probably just do a full reload if the head needs changes, OR we extract the new styles and scripts from the new head.
-                // Since this was built without separating files, we must update the transition to handle scripts and styles,
-                // OR we can just fallback to normal navigation if we are changing head links.
-                // It's much safer to fallback to normal navigation for page transitions now that CSS and JS are separated,
-                // OR we can update head tags. Let's update head tags:
-                
-                const oldLinks = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'));
-                const newLinks = Array.from(doc.head.querySelectorAll('link[rel="stylesheet"]'));
-                
-                // Add new links that don't exist
-                newLinks.forEach(newLink => {
-                    const href = newLink.getAttribute('href');
-                    if (!oldLinks.find(ol => ol.getAttribute('href') === href)) {
+                window.scrollTo(0, 0);
+
+                // ----- Sync stylesheets (compare by absolute URL) -----
+                const newLinkInfos = Array.from(doc.head.querySelectorAll('link[rel="stylesheet"]'))
+                    .map(l => ({ abs: toAbs(l.getAttribute('href')), href: l.getAttribute('href') }))
+                    .filter(i => i.abs);
+                const newLinkSet = new Set(newLinkInfos.map(i => i.abs));
+
+                newLinkInfos.forEach(info => {
+                    if (!currentLinkSet.has(info.abs)) {
                         const link = document.createElement('link');
                         link.rel = 'stylesheet';
-                        link.href = href;
+                        link.href = info.abs;
                         document.head.appendChild(link);
                     }
                 });
-                
-                // Remove old links that are not in new head
-                oldLinks.forEach(oldLink => {
-                    const href = oldLink.getAttribute('href');
-                    if (!newLinks.find(nl => nl.getAttribute('href') === href)) {
-                        oldLink.remove();
+                currentLinks.forEach(oldLink => {
+                    if (!newLinkSet.has(oldLink.href)) oldLink.remove();
+                });
+
+                // ----- Inject scripts so they actually execute (preserve order) -----
+                newScriptSrcs.forEach(abs => {
+                    if (!loadedScriptSet.has(abs)) {
+                        const script = document.createElement('script');
+                        script.src = abs;
+                        script.async = false;
+                        document.body.appendChild(script);
+                        loadedScriptSet.add(abs);
                     }
                 });
-                
-                // Update scripts
-                const oldScripts = Array.from(document.head.querySelectorAll('script')).concat(Array.from(document.body.querySelectorAll('script')));
-                const newScripts = Array.from(doc.head.querySelectorAll('script')).concat(Array.from(doc.body.querySelectorAll('script')));
-                
-                newScripts.forEach(newScript => {
-                    const src = newScript.getAttribute('src');
-                    if (src && !oldScripts.find(os => os.getAttribute('src') === src)) {
-                        const script = document.createElement('script');
-                        script.src = src;
-                        document.body.appendChild(script);
-                    }
+
+                // Re-execute inline body scripts (e.g. page-specific form handlers).
+                inlineScripts.forEach(code => {
+                    if (!code || !code.trim()) return;
+                    const script = document.createElement('script');
+                    script.textContent = code;
+                    document.body.appendChild(script);
                 });
 
                 // Update URL without reload
@@ -155,12 +174,9 @@ class PageTransition {
                     progress.style.width = '0%';
                     this.isTransitioning = false;
 
-                    // Trigger scroll reveal
-                    setTimeout(() => {
-                        initScrollReveal();
-                        // Re-bind navigation links
-                        this.bindNavigationLinks();
-                    }, 100);
+                    // Trigger scroll reveal (navigation links use a persistent
+                    // delegated listener on document, so no re-bind is needed).
+                    setTimeout(initScrollReveal, 100);
                 }, 400);
             })
             .catch(error => {
@@ -171,20 +187,31 @@ class PageTransition {
     }
 
     reinitializePage() {
-        // Re-run all initialization functions
+        // The body was replaced, so re-inject the navbar component and global UI.
         if (typeof loadNavbar === 'function') {
-            attachNavbarMenuToggle();
-            attachNavbarScroll();
+            loadNavbar();
         }
+        if (typeof ensureGlobalUI === 'function') {
+            ensureGlobalUI();
+        }
+        this.createTransitionElements();
 
-        // Re-init annuaire
-        if (typeof displayContacts === 'function' && document.getElementById('contactsList')) {
-            displayContacts();
+        // Re-init annuaire (script may load slightly after navigation)
+        if (document.getElementById('contactsList')) {
+            const tryContacts = (n) => {
+                if (typeof displayContacts === 'function') displayContacts();
+                else if (n > 0) setTimeout(() => tryContacts(n - 1), 120);
+            };
+            tryContacts(8);
         }
 
         // Re-init agenda
-        if (typeof displayTasks === 'function' && document.getElementById('tasksList')) {
-            displayTasks();
+        if (document.getElementById('tasksList')) {
+            const tryTasks = (n) => {
+                if (typeof displayTasks === 'function') displayTasks();
+                else if (n > 0) setTimeout(() => tryTasks(n - 1), 120);
+            };
+            tryTasks(8);
         }
 
         // Re-init scroll reveal
@@ -348,14 +375,19 @@ function attachNavbarMenuToggle() {
     }
 }
 
+let _navbarScrollBound = false;
 function attachNavbarScroll() {
-    const navbar = document.querySelector('.navbar');
-    if (!navbar) return;
-    
+    // Bind a single persistent scroll handler that queries the current navbar,
+    // so SPA navigations don't accumulate duplicate listeners.
+    if (_navbarScrollBound) return;
+    _navbarScrollBound = true;
+
     let lastScroll = 0;
     let isNavbarHidden = false;
-    
+
     window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
         const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
         
         if (currentScroll > 50) {
@@ -382,20 +414,93 @@ function attachNavbarScroll() {
 // SCROLL REVEAL ANIMATIONS
 // ============================================
 function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
-    
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-up');
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
+                observer.unobserve(entry.target);
             }
         });
     }, {
-        threshold: 0.15,
+        threshold: 0.12,
         rootMargin: '0px 0px -40px 0px'
     });
-    
+
     revealElements.forEach(el => observer.observe(el));
+}
+
+// ============================================
+// GLOBAL UI: reading progress, scroll-to-top, hero cue
+// ============================================
+function ensureGlobalUI() {
+    const root = document.documentElement;
+
+    if (!document.getElementById('readingProgress')) {
+        const bar = document.createElement('div');
+        bar.className = 'reading-progress';
+        bar.id = 'readingProgress';
+        root.appendChild(bar);
+    }
+
+    if (!document.getElementById('scrollTopBtn')) {
+        const btn = document.createElement('button');
+        btn.className = 'scroll-top';
+        btn.id = 'scrollTopBtn';
+        btn.setAttribute('aria-label', 'Revenir en haut');
+        btn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        btn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        root.appendChild(btn);
+    }
+
+    // Add an animated scroll cue to the home hero (once).
+    const homeHero = document.querySelector('.hero-home');
+    if (homeHero && !homeHero.querySelector('.hero-scroll-cue')) {
+        const cue = document.createElement('div');
+        cue.className = 'hero-scroll-cue';
+        homeHero.appendChild(cue);
+    }
+}
+
+function updateGlobalUIOnScroll() {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    const bar = document.getElementById('readingProgress');
+    if (bar) bar.style.width = pct + '%';
+
+    const btn = document.getElementById('scrollTopBtn');
+    if (btn) btn.classList.toggle('show', scrollTop > 400);
+}
+
+// ============================================
+// BUTTON RIPPLE MICRO-INTERACTION
+// ============================================
+function initRipples() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.addEventListener('click', (e) => {
+        const target = e.target.closest('.btn-primary, .btn-secondary, .btn-outline, .btn-rejoindre, .filter-btn');
+        if (!target) return;
+
+        const rect = target.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+
+        const style = getComputedStyle(target);
+        if (style.position === 'static') target.style.position = 'relative';
+        if (style.overflow !== 'hidden') target.style.overflow = 'hidden';
+
+        target.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove());
+    });
 }
 
 // ============================================
@@ -404,10 +509,16 @@ function initScrollReveal() {
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize page transition system
     const pageTransition = new PageTransition();
-    
+
     // Load navbar
     loadNavbar();
-    
+
+    // Global UI + micro-interactions
+    ensureGlobalUI();
+    initRipples();
+    window.addEventListener('scroll', updateGlobalUIOnScroll, { passive: true });
+    updateGlobalUIOnScroll();
+
     // Init scroll reveal
     setTimeout(initScrollReveal, 100);
 
